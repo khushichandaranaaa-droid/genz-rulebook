@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Unofficial Gen Z Rulebook — Carousel</title>
+<style>
+  :root{
+    --cream:#FFFDF8;
+    --ink:#111111;
+    --blue:#3B82F6;
+    --lime:#D9F99D;
+    --cherry:#EF4444;
+    --grey:#EAEAEA;
+    --grey-mid:#BFBFBF;
+    --disp:"Inter Display","Inter",Helvetica,Arial,sans-serif;
+    --body:"Inter",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#5a5a5a;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;}
+
+  .slide{
+    position:relative;width:1080px;height:1350px;overflow:hidden;
+    background:var(--cream);color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .grain{
+    position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grain.on-dark{mix-blend-mode:screen;opacity:.05;}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+  .h-xl{font-family:var(--disp);font-weight:900;font-size:150px;line-height:.84;letter-spacing:-.055em;}
+  .h-l{font-family:var(--disp);font-weight:900;font-size:112px;line-height:.86;letter-spacing:-.05em;}
+  .h-m{font-family:var(--disp);font-weight:900;font-size:92px;line-height:.88;letter-spacing:-.045em;}
+  .outline{color:transparent;-webkit-text-stroke:3px var(--ink);}
+
+  /* highlighter swipe */
+  .mark{position:relative;display:inline-block;}
+  .mark>span{position:relative;z-index:2;}
+  .mark::before{
+    content:"";position:absolute;z-index:1;left:-14px;right:-14px;top:16%;bottom:12%;
+    border-radius:8px 18px 10px 16px;transform:rotate(-1.1deg) skewX(-7deg);
+    mix-blend-mode:multiply;
+  }
+  .mark.lime::before{background:var(--lime);}
+  .mark.blue::before{background:var(--blue);opacity:.35;}
+  .mark.cherry::before{background:var(--cherry);opacity:.3;}
+
+  /* ---------- footer / orientation module (signature) ---------- */
+  .footer{
+    position:absolute;left:76px;right:76px;bottom:64px;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .footer .fl{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.55;}
+  .bar{display:flex;gap:7px;align-items:center;}
+  .seg{width:44px;height:7px;border-radius:99px;background:var(--grey);}
+  .seg.fill{background:var(--ink);}
+  .idx{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;margin-left:14px;}
+  .swipe{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.55;}
+  .on-dark-txt .fl,.on-dark-txt .swipe{opacity:.6;}
+  .on-dark-txt .seg{background:rgba(255,253,248,.22);}
+  .on-dark-txt .seg.fill{background:var(--cream);}
+
+  /* rule stub */
+  .stub{
+    display:inline-flex;align-items:baseline;gap:12px;padding:12px 22px 13px;border-radius:6px;
+    background:var(--ink);color:var(--lime);
+    font-family:var(--mono);font-weight:800;letter-spacing:.1em;font-size:22px;
+    transform:rotate(-1.4deg);
+  }
+  .stub .n{font-family:var(--disp);font-weight:900;font-size:30px;letter-spacing:-.02em;color:var(--cream);}
+  .stub.cherry{background:var(--cherry);color:var(--cream);}
+  .stub.cherry .n{color:var(--cream);}
+
+  .card{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:0 18px 40px rgba(17,17,17,.09);}
+
+  /* =========================================================
+     SLIDE 1 — cover
+  ========================================================= */
+  .s1-tab{
+    position:absolute;top:-16px;left:640px;z-index:20;
+    display:flex;align-items:center;gap:10px;
+    background:#fff;border:2px solid var(--ink);border-bottom:none;
+    border-radius:14px 14px 0 0;padding:14px 20px 12px;transform:rotate(1.2deg);
+    font-family:var(--mono);font-size:16px;font-weight:600;
+  }
+  .s1-tab i{width:12px;height:12px;border-radius:3px;background:var(--blue);display:block;}
+  .s1-note{
+    position:absolute;z-index:25;top:206px;right:74px;width:262px;padding:26px 24px 30px;
+    background:var(--lime);transform:rotate(2.6deg);
+    box-shadow:0 14px 28px rgba(17,17,17,.14);
+  }
+  .s1-note p{font-family:var(--mono);font-size:19px;line-height:1.45;font-weight:600;}
+  .s1-note .pin{
+    position:absolute;top:-9px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:99px;
+    background:var(--cherry);box-shadow:0 2px 0 rgba(17,17,17,.25);
+  }
+  .s1-notif{
+    position:absolute;z-index:25;top:104px;left:76px;width:334px;
+    display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;
+    background:#fff;border:1.5px solid var(--grey);box-shadow:0 12px 26px rgba(17,17,17,.1);
+    transform:rotate(-2deg);
+  }
+  .s1-notif .ic{width:40px;height:40px;border-radius:10px;background:var(--ink);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;color:var(--lime);font-family:var(--disp);font-weight:900;font-size:20px;}
+  .s1-notif b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;}
+  .s1-notif span{display:block;font-size:16px;color:#7a7a7a;}
+  .s1-notif .t{margin-left:auto;font-family:var(--mono);font-size:13px;color:#9a9a9a;}
+  .s1-head{position:absolute;left:76px;top:400px;z-index:30;}
+  .s1-the{font-family:var(--disp);font-weight:900;font-size:74px;letter-spacing:-.04em;line-height:1;color:var(--grey-mid);}
+  .s1-sub{position:absolute;left:78px;bottom:214px;z-index:30;}
+  .s1-sub p{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.02em;}
+  .s1-sub .u{position:relative;display:inline-block;}
+  .s1-sub .u svg{position:absolute;left:-6px;bottom:-14px;width:calc(100% + 16px);}
+  .s1-rule{position:absolute;left:76px;top:352px;width:120px;height:8px;background:var(--cherry);z-index:30;}
+
+  /* =========================================================
+     SLIDE 2 — menu
+  ========================================================= */
+  .s2-top{position:absolute;left:76px;top:72px;z-index:30;}
+  .s2-head{position:absolute;left:74px;top:186px;z-index:30;}
+  .s2-list{position:absolute;left:78px;top:498px;z-index:30;}
+  .s2-list li{
+    list-style:none;display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;
+    font-family:var(--mono);font-size:22px;font-weight:500;line-height:1.3;
+  }
+  .s2-list .box{
+    flex:0 0 auto;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:6px;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;background:var(--lime);
+  }
+  .s2-browser{
+    position:absolute;z-index:20;left:96px;top:718px;width:640px;
+    transform:rotate(-1.2deg);
+  }
+  .s2-chrome{background:var(--grey);border-bottom:2px solid var(--ink);border-radius:20px 20px 0 0;padding:12px 14px 0;}
+  .s2-dots{display:flex;gap:7px;margin-bottom:11px;}
+  .s2-dots i{width:11px;height:11px;border-radius:99px;background:var(--grey-mid);display:block;}
+  .s2-tabs{display:flex;gap:5px;align-items:flex-end;}
+  .s2-tabs div{
+    background:#fff;border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 10px 0 0;
+    padding:9px 13px;font-family:var(--mono);font-size:14px;font-weight:600;white-space:nowrap;
+  }
+  .s2-tabs div.dim{background:#dcdcdc;color:#666;border-color:#9c9c9c;}
+  .s2-tabs div.more{background:transparent;border:none;font-weight:700;padding-left:8px;}
+  .s2-url{
+    display:flex;align-items:center;gap:10px;background:#fff;padding:13px 18px;
+    border-bottom:2px solid var(--ink);
+    font-family:var(--mono);font-size:15px;color:#5f5f5f;
+  }
+  .s2-url .lock{width:12px;height:14px;border:2px solid #8a8a8a;border-radius:3px;position:relative;}
+  .s2-url .lock::before{content:"";position:absolute;top:-6px;left:2px;width:8px;height:8px;border:2px solid #8a8a8a;border-bottom:none;border-radius:99px 99px 0 0;}
+  .s2-body{background:#fff;border-radius:0 0 20px 20px;padding:22px 24px 24px;}
+  .s2-mrow{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1.5px dashed var(--grey);}
+  .s2-mrow:last-child{border-bottom:none;}
+  .s2-mrow .thumb{width:56px;height:56px;border-radius:12px;background:var(--grey);flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+  .s2-mrow b{font-size:20px;font-weight:700;letter-spacing:-.01em;display:block;}
+  .s2-mrow span{font-size:15px;color:#8a8a8a;font-family:var(--mono);}
+  .s2-mrow .price{margin-left:auto;font-family:var(--mono);font-size:19px;font-weight:700;}
+  .s2-map{
+    position:absolute;z-index:30;right:56px;top:660px;width:300px;overflow:hidden;
+    transform:rotate(2.4deg);
+  }
+  .s2-map .mapview{height:206px;background:var(--grey);position:relative;border-bottom:2px solid var(--ink);}
+  .s2-map .info{background:#fff;padding:16px 18px 18px;}
+  .s2-map .info b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;}
+  .s2-map .info em{font-style:normal;font-family:var(--mono);font-size:14px;color:#7d7d7d;display:block;margin-top:3px;}
+  .s2-map .btn{
+    margin-top:14px;background:var(--blue);color:#fff;border-radius:99px;text-align:center;
+    padding:11px 0;font-size:16px;font-weight:700;letter-spacing:.02em;
+  }
+  .s2-chip{
+    position:absolute;z-index:35;right:-20px;top:-18px;background:var(--cherry);color:#fff;
+    font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:.06em;
+    padding:8px 14px;border-radius:99px;transform:rotate(5deg);box-shadow:0 6px 16px rgba(239,68,68,.35);
+  }
+  .s2-arrow{position:absolute;z-index:36;left:718px;top:566px;}
+
+  /* =========================================================
+     SLIDE 3 — we need to talk
+  ========================================================= */
+  .s3{background:var(--ink);color:var(--cream);}
+  .s3-top{position:absolute;left:76px;top:72px;z-index:30;}
+  .s3-quote{position:absolute;left:72px;top:172px;z-index:30;}
+  .s3-quote .q{font-family:var(--disp);font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.05em;}
+  .s3-quote .q .mk{position:relative;display:inline-block;}
+  .s3-phone{
+    position:absolute;z-index:25;left:76px;top:452px;width:498px;
+    background:var(--cream);border-radius:34px;padding:22px 22px 26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(-1.4deg);
+  }
+  .s3-ph-head{display:flex;align-items:center;gap:14px;padding:6px 4px 18px;border-bottom:1.5px solid var(--grey);}
+  .s3-ph-head .av{width:44px;height:44px;border-radius:99px;background:var(--grey);flex:0 0 auto;}
+  .s3-ph-head .redact{width:186px;height:20px;border-radius:4px;background:var(--ink);}
+  .s3-ph-head .st{font-family:var(--mono);font-size:13px;color:#8d8d8d;margin-top:6px;display:block;}
+  .s3-ph-head .back{margin-left:auto;font-family:var(--mono);font-size:13px;color:#a0a0a0;letter-spacing:.1em;}
+  .s3-msgs{padding-top:20px;color:var(--ink);}
+  .s3-time{text-align:center;font-family:var(--mono);font-size:13px;color:#a2a2a2;letter-spacing:.1em;margin-bottom:18px;}
+  .s3-in{
+    position:relative;display:inline-block;background:var(--grey);border-radius:24px 24px 24px 6px;
+    padding:20px 26px 22px;max-width:400px;
+  }
+  .s3-in b{font-family:var(--disp);font-weight:900;font-size:44px;letter-spacing:-.04em;line-height:1;}
+  .s3-react{
+    position:absolute;right:-18px;bottom:-20px;display:flex;gap:6px;
+  }
+  .s3-react i{
+    width:42px;height:42px;border-radius:99px;background:var(--cream);border:1.5px solid var(--grey);
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-style:normal;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+  }
+  .s3-typing{
+    display:inline-flex;gap:7px;align-items:center;background:var(--grey);
+    border-radius:24px 24px 24px 6px;padding:18px 22px;margin-top:34px;
+  }
+  .s3-typing i{width:11px;height:11px;border-radius:99px;background:#9a9a9a;display:block;}
+  .s3-typing i:nth-child(2){opacity:.65;}
+  .s3-typing i:nth-child(3){opacity:.4;}
+  .s3-out{
+    float:right;clear:both;margin-top:20px;background:var(--blue);color:#fff;
+    border-radius:24px 24px 6px 24px;padding:14px 22px;font-size:24px;font-weight:600;
+  }
+  .s3-del{clear:both;text-align:right;font-family:var(--mono);font-size:12px;color:#a2a2a2;padding-top:10px;letter-spacing:.08em;}
+  .s3-stat{position:absolute;z-index:30;right:66px;top:466px;width:398px;text-align:right;}
+  .s3-99{font-family:var(--disp);font-weight:900;font-size:210px;line-height:.8;letter-spacing:-.07em;color:var(--cherry);}
+  .s3-99 sup{font-size:78px;vertical-align:super;letter-spacing:-.04em;}
+  .s3-stat p{font-size:34px;font-weight:600;line-height:1.22;letter-spacing:-.02em;margin-top:20px;color:var(--cream);}
+  .s3-ecg{position:absolute;z-index:20;left:0;right:0;bottom:222px;}
+  .s3-bpm{
+    position:absolute;z-index:30;right:70px;bottom:302px;font-family:var(--mono);font-size:15px;
+    font-weight:700;letter-spacing:.16em;color:var(--cherry);
+  }
+
+  /* =========================================================
+     SLIDE 4 — playlists
+  ========================================================= */
+  .s4-top{position:absolute;left:76px;top:70px;z-index:30;}
+  .s4-head{position:absolute;left:74px;top:162px;z-index:30;}
+  .s4-head .h-m{font-size:79px;}
+  .s4-grid{
+    position:absolute;z-index:30;left:136px;top:404px;width:808px;
+    display:grid;grid-template-columns:repeat(3,252px);gap:26px 26px;
+  }
+  .s4-card .art{width:252px;height:252px;border-radius:10px;overflow:hidden;box-shadow:0 12px 26px rgba(17,17,17,.16);display:block;}
+  .s4-card b{display:block;margin-top:13px;min-height:52px;font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.14;}
+  .s4-card span{display:block;margin-top:5px;font-family:var(--mono);font-size:14px;color:#8b8b8b;}
+  .s4-now{
+    position:absolute;z-index:40;left:0;right:0;bottom:0;height:152px;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;gap:20px;padding:0 76px;
+  }
+  .s4-now .th{width:66px;height:66px;border-radius:8px;background:var(--lime);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;}
+  .s4-now .meta b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;}
+  .s4-now .meta span{display:block;font-family:var(--mono);font-size:14px;opacity:.6;margin-top:4px;}
+  .s4-now .prog{flex:1;margin:0 8px;}
+  .s4-now .track{height:6px;border-radius:99px;background:rgba(255,253,248,.2);position:relative;}
+  .s4-now .track i{position:absolute;left:0;top:0;bottom:0;width:68%;border-radius:99px;background:var(--lime);}
+  .s4-now .track i::after{content:"";position:absolute;right:-6px;top:-4px;width:14px;height:14px;border-radius:99px;background:var(--cream);}
+  .s4-now .times{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;opacity:.6;margin-top:9px;}
+  .s4-now .play{width:52px;height:52px;border-radius:99px;background:var(--cream);flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+  .s4 .footer{bottom:200px;}
+  .s4-note{
+    position:absolute;z-index:35;right:64px;top:236px;font-family:var(--mono);font-size:16px;font-weight:600;
+    background:var(--lime);padding:10px 16px;transform:rotate(2.4deg);box-shadow:0 8px 18px rgba(17,17,17,.12);
+  }
+
+  /* =========================================================
+     SLIDE 5 — closer
+  ========================================================= */
+  .s5{background:var(--lime);}
+  .s5-top{position:absolute;left:76px;top:72px;z-index:30;}
+  .s5-nod{position:absolute;left:76px;top:176px;z-index:30;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.15;}
+  .s5-congrats{position:absolute;left:72px;top:298px;z-index:30;font-family:var(--disp);font-weight:900;font-size:123px;letter-spacing:-.06em;line-height:.9;}
+  .s5-sub{position:absolute;left:76px;top:452px;z-index:30;font-size:34px;font-weight:600;line-height:1.28;letter-spacing:-.02em;}
+  .s5-receipt{
+    position:absolute;z-index:30;right:70px;top:560px;width:376px;background:var(--cream);
+    padding:34px 32px 0;transform:rotate(-2.2deg);
+    box-shadow:0 22px 46px rgba(17,17,17,.18);
+    font-family:var(--mono);
+  }
+  .s5-receipt h4{font-family:var(--disp);font-weight:900;font-size:28px;letter-spacing:-.02em;text-align:center;}
+  .s5-receipt .sm{text-align:center;font-size:12px;letter-spacing:.2em;margin-top:7px;color:#8c8c8c;}
+  .s5-receipt .hr{border-top:2px dashed #c9c9c9;margin:20px 0;}
+  .s5-receipt .li{display:flex;font-size:14px;font-weight:600;margin-bottom:12px;letter-spacing:.02em;}
+  .s5-receipt .li span:first-child{flex:1;}
+  .s5-receipt .li .ok{color:#1f9d55;font-weight:800;}
+  .s5-receipt .tot{display:flex;font-size:15px;font-weight:800;letter-spacing:.04em;}
+  .s5-receipt .cert{
+    margin-top:20px;text-align:center;background:var(--ink);color:var(--lime);
+    padding:12px 0;font-size:14px;font-weight:800;letter-spacing:.18em;
+  }
+  .s5-receipt .code{display:flex;gap:2.5px;justify-content:center;margin:20px 0 14px;height:44px;align-items:flex-end;}
+  .s5-receipt .code i{display:block;background:var(--ink);}
+  .s5-receipt .fine{text-align:center;font-size:11px;letter-spacing:.14em;color:#9a9a9a;padding-bottom:22px;}
+  .s5-receipt .tear{
+    position:absolute;left:0;right:0;bottom:-11px;height:22px;
+    background:
+      radial-gradient(circle at 11px 0, transparent 11px, var(--cream) 11.5px) repeat-x;
+    background-size:22px 22px;
+  }
+  .s5-cta{
+    position:absolute;z-index:30;left:76px;bottom:196px;width:520px;
+  }
+  .s5-cta .lab{font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:.2em;color:var(--ink);opacity:.55;margin-bottom:14px;}
+  .s5-cta p{font-size:32px;font-weight:700;line-height:1.22;letter-spacing:-.025em;}
+  .s5-cta .hl{background:var(--ink);color:var(--lime);padding:0 8px 3px;}
+  .s5-arrow{position:absolute;z-index:31;left:588px;bottom:168px;}
+  .s5-stamp{
+    position:absolute;z-index:35;right:104px;top:176px;
+    width:190px;height:190px;border:4px solid var(--cherry);border-radius:99px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    transform:rotate(-14deg);opacity:.9;
+  }
+  .s5-stamp b{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--cherry);letter-spacing:-.02em;line-height:1;}
+  .s5-stamp span{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--cherry);}
+  .s5-stamp .ring{position:absolute;inset:9px;border:1.5px solid var(--cherry);border-radius:99px;}
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1 ==================== -->
+<section class="slide s1" data-document-role="page" data-label="01 Cover">
+  <div class="s1-tab"><i></i>how to be a person</div>
+
+  <div class="s1-note">
+    <div class="pin"></div>
+    <p>you already<br>follow all of<br>these. sorry.</p>
+  </div>
+
+  <div class="s1-notif">
+    <div class="ic">Z</div>
+    <div>
+      <b>Everyone you know</b>
+      <span>reacted to this</span>
+    </div>
+    <div class="t">now</div>
+  </div>
+
+  <div class="s1-rule"></div>
+  <div class="eyebrow" style="position:absolute;left:76px;top:300px;z-index:30;opacity:.55;">Edition 001 &nbsp;·&nbsp; nobody approved this</div>
+
+  <div class="s1-head">
+    <div class="s1-the">The</div>
+    <div class="h-xl outline" style="margin-top:6px;">Unofficial</div>
+    <div class="h-xl" style="margin-top:2px;">Gen&nbsp;Z</div>
+    <div class="h-xl" style="margin-top:2px;">
+      <span class="mark lime"><span>Rulebook</span></span>
+    </div>
+  </div>
+
+  <div class="s1-sub">
+    <p>Nobody taught us this.<br>
+    <span class="u">The internet did.
+      <svg viewBox="0 0 340 14" fill="none" preserveAspectRatio="none" height="14">
+        <path d="M3 9C58 4 126 3 196 6c48 2 92 4 141 2" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </span></p>
+  </div>
+
+
+  <div class="footer">
+    <div class="fl">Gen Z Orientation</div>
+    <div style="display:flex;align-items:center;">
+      <div class="bar">
+        <span class="seg fill"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+      </div>
+      <div class="idx">01/05</div>
+    </div>
+    <div class="swipe">Swipe →</div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+<!-- ==================== SLIDE 2 ==================== -->
+<section class="slide s2" data-document-role="page" data-label="02 Rule 01 Menu">
+  <div class="s2-top"><span class="stub"><span class="n">01</span> RULE</span></div>
+
+  <div class="s2-head">
+    <div class="h-l">Always check</div>
+    <div class="h-l" style="margin-top:2px;">the <span class="mark blue"><span>menu</span></span></div>
+    <div class="h-l" style="margin-top:2px;">before going.</div>
+  </div>
+
+  <ul class="s2-list">
+    <li><span class="box">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M2 6.5l4 4L14 2" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>Even if you&rsquo;ve already agreed.</li>
+    <li><span class="box">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M2 6.5l4 4L14 2" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>Even if you&rsquo;ve been there before.</li>
+    <li><span class="box">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M2 6.5l4 4L14 2" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>Even if you&rsquo;re definitely ordering<br>&nbsp;&nbsp;&nbsp;&nbsp;the same thing.</li>
+  </ul>
+
+  <svg class="s2-arrow" width="150" height="170" viewBox="0 0 150 170" fill="none">
+    <path d="M18 12c34 26 62 62 68 106 2 14 1 26-2 38" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M68 138l16 18 18-14" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="s2-browser">
+    <div class="s2-chrome">
+      <div class="s2-dots"><i></i><i></i><i></i></div>
+      <div class="s2-tabs">
+        <div>menu</div>
+        <div class="dim">menu (pdf)</div>
+        <div class="dim">is it actually good</div>
+        <div class="dim">prices 2026</div>
+        <div class="more">+11</div>
+      </div>
+    </div>
+    <div class="s2-url"><span class="lock"></span> &hellip;/menu?section=all&amp;i=have=seen=this=before</div>
+    <div class="s2-body">
+      <div class="s2-mrow">
+        <div class="thumb">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M4 14h22c0 6-5 10-11 10S4 20 4 14z" fill="#3B82F6"/>
+            <path d="M11 9c0-3 3-3 3-6M17 10c0-2 2-2 2-4" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><b>The thing you always order</b><span>no notes, no changes</span></div>
+        <div class="price">₹340</div>
+      </div>
+      <div class="s2-mrow">
+        <div class="thumb">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M15 4l11 8-11 14L4 12l11-8z" fill="#EF4444"/>
+            <circle cx="12" cy="13" r="1.8" fill="#FFFDF8"/><circle cx="18" cy="16" r="1.8" fill="#FFFDF8"/>
+          </svg>
+        </div>
+        <div><b>The one you consider</b><span>then never order</span></div>
+        <div class="price">₹420</div>
+      </div>
+      <div class="s2-mrow">
+        <div class="thumb">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <rect x="7" y="9" width="13" height="15" rx="3" fill="#D9F99D" stroke="#111" stroke-width="2"/>
+            <path d="M20 13h3a3 3 0 010 6h-3" stroke="#111" stroke-width="2"/>
+          </svg>
+        </div>
+        <div><b>Something to share</b><span>you will not be sharing</span></div>
+        <div class="price">₹280</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-map card">
+    <div class="s2-chip">RE-CHECKING</div>
+    <div class="mapview">
+      <svg width="300" height="206" viewBox="0 0 300 206" fill="none">
+        <rect width="300" height="206" fill="#EAEAEA"/>
+        <path d="M-10 60h320M-10 140h320M70 -10v226M200 -10v226" stroke="#FFFDF8" stroke-width="10"/>
+        <path d="M40 30h60v40h50" stroke="#D9F99D" stroke-width="9" stroke-linecap="round"/>
+        <path d="M28 186C60 150 96 156 132 128c30-23 44-46 82-56" stroke="#3B82F6" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+        <circle cx="28" cy="186" r="9" fill="#111"/>
+        <path d="M214 52c0-11 9-20 20-20s20 9 20 20c0 15-20 32-20 32s-20-17-20-32z" fill="#EF4444"/>
+        <circle cx="234" cy="52" r="7" fill="#FFFDF8"/>
+      </svg>
+    </div>
+    <div class="info">
+      <b>Place you already know</b>
+      <em>12 min · 4.1 ★ · opens at 12</em>
+      <div class="btn">See menu again</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="fl">Rule 01 of 03</div>
+    <div style="display:flex;align-items:center;">
+      <div class="bar">
+        <span class="seg fill"></span><span class="seg fill"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+      </div>
+      <div class="idx">02/05</div>
+    </div>
+    <div class="swipe">Swipe →</div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+<!-- ==================== SLIDE 3 ==================== -->
+<section class="slide s3 on-dark-txt" data-document-role="page" data-label="03 Rule 02 We Need To Talk">
+  <div class="s3-top"><span class="stub cherry"><span class="n">02</span> RULE</span></div>
+
+  <div class="s3-quote">
+    <div class="q">&ldquo;We need</div>
+    <div class="q" style="margin-top:2px;">to talk.&rdquo;</div>
+  </div>
+
+  <div class="s3-phone">
+    <div class="s3-ph-head">
+      <div class="av"></div>
+      <div>
+        <div class="redact"></div>
+        <span class="st">online · typing</span>
+      </div>
+      <div class="back">11:47 PM</div>
+    </div>
+    <div class="s3-msgs">
+      <div class="s3-time">TODAY · A TUESDAY, OF COURSE</div>
+      <div class="s3-in">
+        <b>We need to talk.</b>
+        <div class="s3-react"><i>💀</i><i>🫠</i></div>
+      </div>
+      <div class="s3-typing"><i></i><i></i><i></i></div>
+      <div class="s3-out">ok</div>
+      <div class="s3-del">Read 11:47 PM · Day: over</div>
+    </div>
+  </div>
+
+  <div class="s3-stat">
+    <div class="s3-99">99<sup>%</sup></div>
+    <p>chance of ruining<br>your entire day.</p>
+  </div>
+
+  <div class="s3-bpm">BPM 142 · RESTING</div>
+  <svg class="s3-ecg" width="1080" height="150" viewBox="0 0 1080 150" fill="none" preserveAspectRatio="none">
+    <path d="M0 96h150l16-8 12 22 14-58 16 74 14-30 18 6h130l16-8 12 22 14-58 16 74 14-30 18 6h150l16-8 12 22 14-58 16 74 14-30 18 6h250"
+      stroke="#EF4444" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="footer">
+    <div class="fl">Rule 02 of 03</div>
+    <div style="display:flex;align-items:center;">
+      <div class="bar">
+        <span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span><span class="seg"></span><span class="seg"></span>
+      </div>
+      <div class="idx" style="color:var(--cream);">03/05</div>
+    </div>
+    <div class="swipe">Swipe →</div>
+  </div>
+  <div class="grain on-dark"></div>
+</section>
+
+<!-- ==================== SLIDE 4 ==================== -->
+<section class="slide s4" data-document-role="page" data-label="04 Rule 03 Playlists">
+  <div class="s4-top"><span class="stub"><span class="n">03</span> RULE</span></div>
+
+  <div class="s4-head">
+    <div class="h-m">Every emotion</div>
+    <div class="h-m" style="margin-top:2px;">deserves its own</div>
+    <div class="h-m" style="margin-top:2px;"><span class="mark cherry"><span>playlist.</span></span></div>
+  </div>
+
+  <div class="s4-note">6 moods. 0 overlap.</div>
+
+  <div class="s4-grid">
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#FFFDF8"/>
+        <rect y="196" width="272" height="76" fill="#D9F99D"/>
+        <circle cx="136" cy="196" r="66" fill="#3B82F6"/>
+        <path d="M0 196h272" stroke="#111" stroke-width="4"/>
+      </svg>
+      <b>Morning Reset</b><span>18 songs · played at 6am</span>
+    </div>
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#111111"/>
+        <rect x="30" y="0" width="16" height="272" fill="#FFFDF8"/>
+        <rect x="86" y="0" width="16" height="272" fill="#FFFDF8"/>
+        <rect x="142" y="0" width="16" height="272" fill="#FFFDF8"/>
+        <rect x="198" y="0" width="16" height="272" fill="#FFFDF8"/>
+        <circle cx="222" cy="212" r="24" fill="#D9F99D"/>
+      </svg>
+      <b>Walking Like I&rsquo;m<br>in a Movie</b><span>42 songs · slow motion</span>
+    </div>
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#EF4444"/>
+        <path d="M42 224L142 44M110 224L210 44M178 224L272 54" stroke="#111" stroke-width="22" stroke-linecap="round"/>
+      </svg>
+      <b>Gym Villain Arc</b><span>27 songs · no talking</span>
+    </div>
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#EAEAEA"/>
+        <path d="M0 272a136 136 0 01272 0" fill="none" stroke="#3B82F6" stroke-width="16"/>
+        <path d="M46 272a90 90 0 01180 0" fill="none" stroke="#111" stroke-width="10"/>
+        <rect x="120" y="40" width="32" height="32" fill="#111"/>
+      </svg>
+      <b>Cleaning at 2 AM</b><span>31 songs · unprompted</span>
+    </div>
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#3B82F6"/>
+        <path d="M136 42c34 46 52 74 52 96a52 52 0 11-104 0c0-22 18-50 52-96z" fill="#FFFDF8"/>
+        <circle cx="60" cy="60" r="9" fill="#FFFDF8"/><circle cx="216" cy="72" r="9" fill="#FFFDF8"/>
+        <circle cx="232" cy="222" r="9" fill="#FFFDF8"/><circle cx="46" cy="212" r="9" fill="#FFFDF8"/>
+      </svg>
+      <b>Crying but Aesthetic</b><span>16 songs · window seat</span>
+    </div>
+    <div class="s4-card">
+      <svg class="art" viewBox="0 0 272 272">
+        <rect width="272" height="272" fill="#D9F99D"/>
+        <path d="M136 30v212M42 76l188 120M230 76L42 196" stroke="#111" stroke-width="20" stroke-linecap="round"/>
+      </svg>
+      <b>Main Character Energy</b><span>64 songs · public transport</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="fl">Rule 03 of 03</div>
+    <div style="display:flex;align-items:center;">
+      <div class="bar">
+        <span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span><span class="seg"></span>
+      </div>
+      <div class="idx">04/05</div>
+    </div>
+    <div class="swipe">Swipe →</div>
+  </div>
+
+  <div class="s4-now">
+    <div class="th">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <circle cx="13" cy="25" r="6" fill="#111"/><circle cx="27" cy="21" r="5" fill="#111"/>
+        <path d="M19 25V9l13-4v16" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <b>Track 4</b><span>on repeat since Tuesday</span>
+    </div>
+    <div class="prog">
+      <div class="track"><i></i></div>
+      <div class="times"><span>2:07</span><span>-1:04</span></div>
+    </div>
+    <div class="play">
+      <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M2 2l16 9-16 9V2z" fill="#111"/></svg>
+    </div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+<!-- ==================== SLIDE 5 ==================== -->
+<section class="slide s5" data-document-role="page" data-label="05 Closer CTA">
+  <div class="s5-top"><span class="eyebrow" style="opacity:.6;">Final assessment &nbsp;·&nbsp; you passed</span></div>
+
+  <div class="s5-nod">If you&rsquo;ve nodded at<br>every slide&hellip;</div>
+  <div class="s5-congrats">Congratulations.</div>
+  <div class="s5-sub">You&rsquo;ve successfully completed<br>Gen&nbsp;Z Orientation.</div>
+
+  <div class="s5-stamp">
+    <div class="ring"></div>
+    <b>PASSED</b>
+    <span>NO STUDYING</span>
+  </div>
+
+  <div class="s5-receipt">
+    <h4>GEN Z ORIENTATION</h4>
+    <div class="sm">UNOFFICIAL · NON-TRANSFERABLE</div>
+    <div class="hr"></div>
+    <div class="li"><span>01 &nbsp;MENU CHECK</span><span class="ok">✓</span></div>
+    <div class="li"><span>02 &nbsp;WE NEED TO TALK</span><span class="ok">✓</span></div>
+    <div class="li"><span>03 &nbsp;MOOD PLAYLISTS</span><span class="ok">✓</span></div>
+    <div class="hr"></div>
+    <div class="li"><span>RULES FOLLOWED</span><span>3 / 3</span></div>
+    <div class="tot"><span>SELF-AWARENESS</span><span>MAXED</span></div>
+    <div class="cert">CERTIFIED RELATABLE</div>
+    <div class="code">
+      <i style="width:3px;height:44px"></i><i style="width:6px;height:44px"></i><i style="width:2px;height:44px"></i>
+      <i style="width:8px;height:44px"></i><i style="width:3px;height:44px"></i><i style="width:2px;height:44px"></i>
+      <i style="width:7px;height:44px"></i><i style="width:3px;height:44px"></i><i style="width:5px;height:44px"></i>
+      <i style="width:2px;height:44px"></i><i style="width:8px;height:44px"></i><i style="width:3px;height:44px"></i>
+      <i style="width:2px;height:44px"></i><i style="width:6px;height:44px"></i><i style="width:4px;height:44px"></i>
+      <i style="width:2px;height:44px"></i><i style="width:7px;height:44px"></i><i style="width:3px;height:44px"></i>
+    </div>
+    <div class="fine">NO REFUNDS · NO OPTING OUT</div>
+    <div class="tear"></div>
+  </div>
+
+  <div class="s5-cta">
+    <div class="lab">Your move</div>
+    <p>Tag the friend who follows<br>every rule <span class="hl">without realising it.</span></p>
+  </div>
+
+  <svg class="s5-arrow" width="210" height="104" viewBox="0 0 210 104" fill="none">
+    <path d="M198 12c-14 34-44 58-84 68-24 6-52 8-82 8" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+    <path d="M50 74L28 88l24 14" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="footer">
+    <div class="fl">Orientation complete</div>
+    <div style="display:flex;align-items:center;">
+      <div class="bar">
+        <span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span><span class="seg fill"></span>
+      </div>
+      <div class="idx">05/05</div>
+    </div>
+    <div class="swipe" style="opacity:.75;">@yourhandle</div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+</body>
+</html>
